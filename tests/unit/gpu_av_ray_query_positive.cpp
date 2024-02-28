@@ -22,18 +22,19 @@
 #include "../framework/ray_tracing_objects.h"
 #include "../../layers/gpu_shaders/gpu_shaders_constants.h"
 
-TEST_F(PositiveGpuAVRayQuery, ComputeBasic) {
-    TEST_DESCRIPTION("Ray query in a compute shader");
+void GpuAVRayQueryTest::InitGpuAVRayQuery() {
     SetTargetApiVersion(VK_API_VERSION_1_2);
-
+    AddRequiredExtensions(VK_KHR_RAY_QUERY_EXTENSION_NAME);
     AddRequiredFeature(vkt::Feature::rayQuery);
     AddRequiredFeature(vkt::Feature::accelerationStructure);
     AddRequiredFeature(vkt::Feature::bufferDeviceAddress);
-
-    AddRequiredExtensions(VK_KHR_RAY_QUERY_EXTENSION_NAME);
-
     RETURN_IF_SKIP(InitGpuAvFramework());
     RETURN_IF_SKIP(InitState());
+}
+
+TEST_F(PositiveGpuAVRayQuery, ComputeBasic) {
+    TEST_DESCRIPTION("Ray query in a compute shader");
+    RETURN_IF_SKIP(InitGpuAVRayQuery());
 
     char const *shader_source = R"glsl(
         #version 460
@@ -72,17 +73,7 @@ TEST_F(PositiveGpuAVRayQuery, ComputeBasic) {
 
 TEST_F(PositiveGpuAVRayQuery, ComputeDynamicTminTmax) {
     TEST_DESCRIPTION("Ray query in a compute shader, with dynamically set t_min and t_max");
-
-    SetTargetApiVersion(VK_API_VERSION_1_2);
-
-    AddRequiredFeature(vkt::Feature::rayQuery);
-    AddRequiredFeature(vkt::Feature::accelerationStructure);
-    AddRequiredFeature(vkt::Feature::bufferDeviceAddress);
-
-    AddRequiredExtensions(VK_KHR_RAY_QUERY_EXTENSION_NAME);
-
-    RETURN_IF_SKIP(InitGpuAvFramework());
-    RETURN_IF_SKIP(InitState());
+    RETURN_IF_SKIP(InitGpuAVRayQuery());
 
     char const *shader_source = R"glsl(
         #version 460
@@ -150,17 +141,7 @@ TEST_F(PositiveGpuAVRayQuery, ComputeDynamicTminTmax) {
 
 TEST_F(PositiveGpuAVRayQuery, ComputeDynamicRayFlags) {
     TEST_DESCRIPTION("Ray query in a compute shader, with dynamically set ray flags");
-
-    SetTargetApiVersion(VK_API_VERSION_1_2);
-
-    AddRequiredFeature(vkt::Feature::rayQuery);
-    AddRequiredFeature(vkt::Feature::accelerationStructure);
-    AddRequiredFeature(vkt::Feature::bufferDeviceAddress);
-
-    AddRequiredExtensions(VK_KHR_RAY_QUERY_EXTENSION_NAME);
-
-    RETURN_IF_SKIP(InitGpuAvFramework());
-    RETURN_IF_SKIP(InitState());
+    RETURN_IF_SKIP(InitGpuAVRayQuery());
 
     char const *shader_source = R"glsl(
         #version 460
@@ -215,19 +196,9 @@ TEST_F(PositiveGpuAVRayQuery, ComputeDynamicRayFlags) {
 
 TEST_F(PositiveGpuAVRayQuery, ComputeDynamicRayFlagsSkipTriangles) {
     TEST_DESCRIPTION("Ray query in a compute shader, with dynamically set ray flags containing gl_RayFlagsSkipTrianglesEXT");
-
-    SetTargetApiVersion(VK_API_VERSION_1_2);
-
-    AddRequiredFeature(vkt::Feature::rayQuery);
-    AddRequiredFeature(vkt::Feature::accelerationStructure);
-    AddRequiredFeature(vkt::Feature::bufferDeviceAddress);
-    AddRequiredFeature(vkt::Feature::rayTraversalPrimitiveCulling);
-
-    AddRequiredExtensions(VK_KHR_RAY_QUERY_EXTENSION_NAME);
     AddRequiredExtensions(VK_KHR_RAY_TRACING_PIPELINE_EXTENSION_NAME);
-
-    RETURN_IF_SKIP(InitGpuAvFramework());
-    RETURN_IF_SKIP(InitState());
+    AddRequiredFeature(vkt::Feature::rayTraversalPrimitiveCulling);
+    RETURN_IF_SKIP(InitGpuAVRayQuery());
 
     char const *shader_source = R"glsl(
         #version 460
@@ -281,16 +252,7 @@ TEST_F(PositiveGpuAVRayQuery, ComputeDynamicRayFlagsSkipTriangles) {
 
 TEST_F(PositiveGpuAVRayQuery, GraphicsBasic) {
     TEST_DESCRIPTION("Ray query in a vertex shader");
-    SetTargetApiVersion(VK_API_VERSION_1_2);
-
-    AddRequiredFeature(vkt::Feature::rayQuery);
-    AddRequiredFeature(vkt::Feature::accelerationStructure);
-    AddRequiredFeature(vkt::Feature::bufferDeviceAddress);
-
-    AddRequiredExtensions(VK_KHR_RAY_QUERY_EXTENSION_NAME);
-
-    RETURN_IF_SKIP(InitGpuAvFramework());
-    RETURN_IF_SKIP(InitState());
+    RETURN_IF_SKIP(InitGpuAVRayQuery());
     InitRenderTarget();
 
     char const *vertex_source = R"glsl(
@@ -334,18 +296,9 @@ TEST_F(PositiveGpuAVRayQuery, GraphicsBasic) {
 
 TEST_F(PositiveGpuAVRayQuery, RayTracingBasic) {
     TEST_DESCRIPTION("Ray query in a ray generation shader");
-    SetTargetApiVersion(VK_API_VERSION_1_2);
-
-    AddRequiredFeature(vkt::Feature::rayQuery);
-    AddRequiredFeature(vkt::Feature::accelerationStructure);
-    AddRequiredFeature(vkt::Feature::bufferDeviceAddress);
-    AddRequiredFeature(vkt::Feature::rayTracingPipeline);
-
-    AddRequiredExtensions(VK_KHR_RAY_QUERY_EXTENSION_NAME);
     AddRequiredExtensions(VK_KHR_RAY_TRACING_PIPELINE_EXTENSION_NAME);
-
-    RETURN_IF_SKIP(InitGpuAvFramework());
-    RETURN_IF_SKIP(InitState());
+    AddRequiredFeature(vkt::Feature::rayTracingPipeline);
+    RETURN_IF_SKIP(InitGpuAVRayQuery());
 
     vkt::rt::Pipeline pipeline(*this, m_device);
 
