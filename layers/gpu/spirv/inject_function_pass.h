@@ -19,23 +19,16 @@
 namespace gpu {
 namespace spirv {
 
-// Info we know is the same regardless what pass is consuming the CreateFunctionCall()
-struct InjectionData {
-    uint32_t stage_info_id;
-    uint32_t inst_position_id;
-};
-
-// A type of common pass that will inject a function call and link it up later
+// A type of common pass that will inject a function call and link it up later.
+// We assume through other means (such as robustness) we won't crash on bad values and go
+//     PassFunction(original_value)
+//     value = original_value;
 class InjectFunctionPass : public Pass {
   public:
     bool Run() final;
 
   protected:
-    InjectFunctionPass(Module& module, bool conditional_function_check);
-
-    BasicBlockIt InjectConditionalFunctionCheck(Function* function, BasicBlockIt block_it, InstructionIt inst_it,
-                                                const InjectionData& injection_data);
-    void InjectFunctionCheck(BasicBlockIt block_it, InstructionIt* inst_it, const InjectionData& injection_data);
+    InjectFunctionPass(Module& module);
 
     // Each pass decides if the instruction should needs to have its function check injected
     virtual bool AnalyzeInstruction(const Function& function, const Instruction& inst) = 0;
@@ -43,36 +36,6 @@ class InjectFunctionPass : public Pass {
     // Each pass creates a OpFunctionCall and returns its result id.
     // If |inst_it| is not null, it will update it to instruction post OpFunctionCall
     virtual uint32_t CreateFunctionCall(BasicBlock& block, InstructionIt* inst_it, const InjectionData& injection_data) = 0;
-
-    // If this is false, we assume through other means (such as robustness) we won't crash on bad values and go
-    //     PassFunction(original_value)
-    //     value = original_value;
-    //
-    // Otherwise, we will have wrap the checks to be safe
-    // For OpStore we will just ignore the store if it is invalid, example:
-    // Before:
-    //     bda.data[index] = value;
-    // After:
-    //    if (isValid(bda.data, index)) {
-    //         bda.data[index] = value;
-    //    }
-    //
-    // For OpLoad we replace the value with Zero (via Phi node) if it is invalid, example
-    // Before:
-    //     int X = bda.data[index];
-    //     int Y = bda.data[X];
-    // After:
-    //    if (isValid(bda.data, index)) {
-    //         int X = bda.data[index];
-    //    } else {
-    //         int X = 0;
-    //    }
-    //    if (isValid(bda.data, X)) {
-    //         int Y = bda.data[X];
-    //    } else {
-    //         int Y = 0;
-    //    }
-    const bool conditional_function_check_;
 };
 
 }  // namespace spirv
