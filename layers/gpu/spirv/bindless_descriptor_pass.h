@@ -34,9 +34,6 @@ class BindlessDescriptorPass : public InjectConditionalFunctionPass {
     uint32_t CreateFunctionCall(BasicBlock& block, InstructionIt* inst_it, const InjectionData& injection_data) final;
     void Reset() final;
 
-    uint32_t FindTypeByteSize(uint32_t type_id, uint32_t matrix_stride = 0, bool col_major = false, bool in_matrix = false);
-    uint32_t GetLastByte(BasicBlock& block, InstructionIt* inst_it);
-
     uint32_t link_function_id = 0;
     uint32_t GetLinkFunctionId();
 
