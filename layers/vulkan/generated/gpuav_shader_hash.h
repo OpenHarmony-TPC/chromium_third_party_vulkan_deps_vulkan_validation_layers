@@ -24,4 +24,4 @@
 
 #pragma once
 
-#define GPU_AV_SHADER_GIT_HASH "e9d94986da0f4ff8838f5bf22fb7a95582af87ce"
+#define GPU_AV_SHADER_GIT_HASH "0f22b09a4ca34b0c9c3f5fafaf3be137648c8b3f"
