@@ -27,7 +27,7 @@ class PostProcessDescriptorIndexingPass : public Pass {
     PostProcessDescriptorIndexingPass(Module& module);
     const char* Name() const final { return "PostProcessDescriptorIndexingPass"; }
 
-    bool Run() final;
+    bool Instrument() final;
     void PrintDebugInfo() const final;
 
   private:

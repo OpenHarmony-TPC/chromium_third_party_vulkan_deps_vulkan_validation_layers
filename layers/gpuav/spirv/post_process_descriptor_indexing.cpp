@@ -13,7 +13,7 @@
  * limitations under the License.
  */
 
-#include "post_process_descriptor_indexing.h"
+#include "post_process_descriptor_indexing_pass.h"
 #include "module.h"
 #include <iostream>
 
@@ -171,7 +171,7 @@ void PostProcessDescriptorIndexingPass::Reset() {
     variable_id_ = 0;
 }
 
-bool PostProcessDescriptorIndexingPass::Run() {
+bool PostProcessDescriptorIndexingPass::Instrument() {
     for (const auto& function : module_.functions_) {
         for (auto block_it = function->blocks_.begin(); block_it != function->blocks_.end(); ++block_it) {
             auto& block_instructions = (*block_it)->instructions_;
