@@ -25,13 +25,9 @@ struct LastBound;
 namespace gpuav {
 class CommandBufferSubState;
 class Validator;
-struct DescriptorSetBindingCommand;
 
 namespace descriptor {
-void UpdateBoundDescriptorsDescriptorChecks(Validator& gpuav, CommandBufferSubState& cb_state, const LastBound& last_bound,
-                                            DescriptorSetBindingCommand& descriptor_binding_cmd, const Location& loc);
 void UpdateBoundDescriptors(Validator& gpuav, CommandBufferSubState& cb_state, VkPipelineBindPoint pipeline_bind_point,
                             const Location& loc);
-[[nodiscard]] bool UpdateDescriptorStateSSBO(Validator& gpuav, CommandBufferSubState& cb_state, const Location& loc);
 }  // namespace descriptor
 }  // namespace gpuav
