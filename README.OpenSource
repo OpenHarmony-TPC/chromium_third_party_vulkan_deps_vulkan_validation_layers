@@ -1,0 +1,11 @@
+[
+    {
+        "Name": "Vulkan-ValidationLayers",
+        "License": "Apache-2.0",
+        "License File": "LICENSE.txt",
+        "Version Number": "5e175a92548d1a507bd81fdc5db6fa1d2572a6ea",
+        "Owner": "huamengzheng@huawei.com",
+        "Upstream URL": "https://chromium.googlesource.com/external/github.com/KhronosGroup/Vulkan-ValidationLayers@5e175a92548d1a507bd81fdc5db6fa1d2572a6ea",
+        "Description": "第三方软件vulkan-validation-layers，Vulkan验证层"
+    }
+]
